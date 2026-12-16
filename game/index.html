@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twilight Twins — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="masthead">
+    <div id="title-block">
+      <h1>Twilight <span>Twins</span></h1>
+      <p id="level-subtitle">Two pictures, almost the same. Find every difference.</p>
+    </div>
+    <div id="hud">
+      <div class="hud-pill" id="hud-level">
+        <span class="hud-label">Scene</span>
+        <strong id="level-name">1 · Twilight Harbor</strong>
+      </div>
+      <div class="hud-pill" id="hud-remaining">
+        <span class="hud-label">Still hidden</span>
+        <strong><span id="remaining-count">7</span> <small>to find</small></strong>
+      </div>
+      <div class="hud-pill">
+        <span class="hud-label">Found</span>
+        <strong id="found-count">0 / 7</strong>
+        <span id="found-dots" aria-hidden="true"></span>
+      </div>
+      <div class="hud-pill">
+        <span class="hud-label">Score</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="hud-pill">
+        <span class="hud-label">Mistakes</span>
+        <strong id="mistakes">0</strong>
+      </div>
+    </div>
+  </header>
+
+  <section id="timer-row" aria-label="Time remaining">
+    <span id="timer-label">2:00</span>
+    <div id="timer-track"><div id="timer-bar"></div></div>
+    <span id="combo-label" aria-live="polite"></span>
+  </section>
+
+  <section id="panels">
+    <figure class="panel" id="panel-original">
+      <figcaption><span class="panel-tag">Original</span></figcaption>
+      <canvas id="canvas-original" width="1200" height="900" aria-label="Original picture"></canvas>
+    </figure>
+    <figure class="panel" id="panel-twin">
+      <figcaption><span class="panel-tag twin-tag">Twin</span></figcaption>
+      <canvas id="canvas-twin" width="1200" height="900" aria-label="Twin picture with differences"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Twilight Twins</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <button id="overlay-button" type="button">Start</button>
+      </div>
+    </div>
+    <div id="toast" aria-live="polite"></div>
+  </section>
+
+  <footer id="controls">
+    <div id="buttons">
+      <button id="hint-button" type="button">Hint <span id="hints-left">(2)</span></button>
+      <button id="pause-button" type="button">Pause</button>
+      <button id="restart-button" type="button">Restart scene</button>
+      <button id="sound-button" type="button">Sound: on</button>
+    </div>
+    <p id="keys-help">
+      Click either picture to mark a difference. Keyboard: arrow keys move the
+      crosshair, <kbd>Enter</kbd> marks, <kbd>H</kbd> hint, <kbd>P</kbd> pause.
+      A wrong mark costs 5 seconds.
+    </p>
+  </footer>
+</main>
+<script src="src/primitives.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/scene-harbor.js"></script>
+<script src="src/scene-market.js"></script>
+<script src="src/scene-village.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
